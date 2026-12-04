@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#193d35">
+<meta name="description" content="A personal daily planner for faith, fitness, and success.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Faith, Fitness & Success</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6f1;--paper:#fff;--ink:#20332e;--muted:#718079;--green:#24594b;--green2:#39745f;--pale:#e8f0e9;--line:#e2e9e2;--gold:#d4aa5c;--shadow:0 8px 26px #183b3010}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:980px;margin:auto;padding:18px 15px 42px}
+.hero{background:linear-gradient(135deg,#193d35,#36715c);color:white;padding:25px;border-radius:23px;box-shadow:var(--shadow)}
+.brand{font-size:.72rem;text-transform:uppercase;letter-spacing:.17em;opacity:.82;font-weight:750}
+h1{font-size:clamp(1.8rem,5vw,2.65rem);line-height:1.1;margin:8px 0}
+.hero p{margin:8px 0 0;opacity:.88}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:21px}
+.metric{background:#ffffff17;border:1px solid #ffffff2a;border-radius:13px;padding:11px}
+.metric b{display:block;font-size:1.15rem}.metric span{font-size:.76rem;opacity:.85}
+.grid{display:grid;grid-template-columns:1.3fr .7fr;gap:14px;margin-top:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px;box-shadow:var(--shadow);min-width:0}
+.grid .card{margin-top:0}
+h2{font-size:1.08rem;margin:0 0 13px}
+.muted{color:var(--muted);font-size:.86rem}
+.daybar{display:flex;gap:7px;overflow-x:auto;padding:2px 0 7px}
+.daybtn{flex:1;min-width:43px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);padding:9px 5px;font-weight:700}
+.daybtn.active{background:var(--green);border-color:var(--green);color:white}
+.date-line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.date-nav{display:flex;gap:7px;align-items:center}
+.date-nav button,.smallbtn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 11px;color:var(--ink)}
+.date-nav input{border:1px solid var(--line);border-radius:9px;padding:7px;color:var(--ink);max-width:150px}
+.progress-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pct{font-size:2rem;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+.track{height:11px;background:#eaf0eb;border-radius:99px;overflow:hidden;margin:8px 0}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#4c8a70,var(--gold));transition:width .2s}
+.kicker{font-size:.72rem;letter-spacing:.13em;font-weight:800;color:var(--green);margin:18px 0 7px}
+.task{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #edf1ed}
+.task:last-child{border:0}.task input{width:19px;height:19px;margin:2px 0 0;accent-color:var(--green);flex-shrink:0}
+.task label{flex:1;cursor:pointer}.task small{display:block;color:var(--muted);font-size:.82rem}
+.task.done label{text-decoration:line-through;color:#91a098}
+.planrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #edf1ed}.planrow:last-child{border:0}
+.planrow strong{font-size:.9rem;text-align:right}
+.complete-toggle{display:flex;align-items:center;gap:9px;margin-top:13px}
+.complete-toggle input{width:19px;height:19px;accent-color:var(--green)}
+.water-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.glass{height:47px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:1.2rem}
+.glass.on{background:var(--pale);border-color:#9db9a6}
+textarea{width:100%;min-height:135px;border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical;color:var(--ink);background:#fff}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.primary,.secondary{border:0;border-radius:10px;padding:10px 14px;font-weight:700}
+.primary{background:var(--green);color:#fff}.secondary{background:var(--pale);color:var(--green)}
+.status{min-height:1.3em;margin-top:9px}
+.history-list{display:grid;gap:8px}
+.history-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #edf1ed}
+.history-item:last-child{border:0}
+.history-item button{border:1px solid var(--line);background:white;border-radius:8px;padding:6px 9px;color:var(--green)}
+.install-hint{background:#f9f5e9;border:1px solid #eee3c9;padding:12px;border-radius:12px;color:#68562f;font-size:.86rem}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px 8px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.app{padding:12px 10px 32px}.hero{padding:21px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hero">
+ <div class="brand">Your personal daily planner</div>
+ <h1>Faith, Fitness &amp; Success</h1>
+ <p>Build a steady routine. Celebrate progress. Make each day count.</p>
+ <div class="metrics">
+  <div class="metric"><b>4:30 AM</b><span>Wake-up goal</span></div>
+  <div class="metric"><b>9–5</b><span>Work schedule</span></div>
+  <div class="metric"><b>6 days</b><span>Weekly movement plan</span></div>
+  <div class="metric"><b>8:30 PM</b><span>Bedtime goal</span></div>
+ </div>
+</header>
+
+<section class="card">
+ <div class="date-line">
+  <div><h2 style="margin:0 0 2px">Your day</h2><div class="muted" id="dateLabel"></div></div>
+  <div class="date-nav"><button id="prev" aria-label="Previous day">‹</button><input id="datePicker" type="date" aria-label="Choose date"><button id="next" aria-label="Next day">›</button></div>
+ </div>
+ <div class="daybar" id="daybar"></div>
+</section>
+
+<div class="grid">
+ <section class="card">
+  <div class="progress-head"><div><h2 style="margin:0">Daily progress</h2><div class="muted" id="progressCount">0 of 18 activities completed</div></div><div class="pct" id="percent">0%</div></div>
+  <div class="track"><div class="fill" id="progressFill"></div></div>
+  <div id="checklist"></div>
+ </section>
+ <div>
+  <section class="card">
+   <h2>Today's workout</h2>
+   <div class="progress-head"><strong id="workoutName">Upper body</strong><span class="muted" id="workoutType">Planned</span></div>
+   <label class="complete-toggle"><input type="checkbox" id="workoutDone"> Mark workout complete</label>
+   <p class="muted" style="margin-bottom:0">Follow a balanced routine that allows time for rest and recovery.</p>
+  </section>
+  <section class="card">
+   <div class="progress-head"><h2 style="margin:0">Water intake</h2><strong id="waterCount">0 / 8</strong></div>
+   <p class="muted">Tap a glass as you log it.</p>
+   <div class="water-grid" id="waterGrid"></div>
+  </section>
+  <section class="card">
+   <h2>Daily journal</h2>
+   <p class="muted">What went well today? What would you like to focus on tomorrow?</p>
+   <textarea id="journal" placeholder="Write your thoughts here..."></textarea>
+   <div class="actions"><button class="primary" id="copyReport">Copy daily report</button><button class="secondary" id="resetDay">Reset this day</button></div>
+   <div class="muted status" id="status" aria-live="polite">Your changes save automatically on this device.</div>
+  </section>
+ </div>
+</div>
+
+<section class="card">
+ <h2>Weekly workout plan</h2>
+ <div id="weeklyPlan"></div>
+</section>
+
+<section class="card">
+ <div class="progress-head"><div><h2 style="margin:0">Recent history</h2><div class="muted">Your saved daily activity on this device</div></div><button class="smallbtn" id="exportData">Export backup</button></div>
+ <div class="history-list" id="history"></div>
+ <p class="muted">Use Export backup periodically to save a copy of your records. Data is stored in this browser on this device.</p>
+</section>
+
+<div class="install-hint" id="installHint"><strong>Add to iPhone Home Screen:</strong> Once this app is hosted securely and opened in Safari, tap Share, then “Add to Home Screen.”</div>
+<footer>Faith, Fitness &amp; Success · Your personal routine, one day at a time</footer>
+</div>
+<script>
+const dayNames=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const workouts={0:"Rest and recovery",1:"Upper body",2:"Lower body",3:"Cardio + core",4:"Upper body",5:"Lower body",6:"Full body"};
+const routine=[
+ ["MORNING",[["Wake up and hydrate","4:30 AM"],["Morning religious time / prayer","4:45 AM"],["Meditation and gratitude","5:15 AM"],["Morning workout","5:30 AM"],["Shower and get ready","6:30 AM"],["Healthy breakfast","7:00 AM"]]],
+ ["WORK",[["Commute to work","7:30 AM"],["Start work","9:00 AM"],["Lunch and short walk","12:00 PM"],["Afternoon work","1:00 PM"]]],
+ ["EVENING",[["Commute home","5:00 PM"],["Relax and refresh","6:00 PM"],["Evening religious time","6:30 PM"],["Dinner","7:00 PM"],["Family and personal time","7:30 PM"],["Reading and prepare for tomorrow","8:00 PM"],["Evening meditation","8:15 PM"],["Sleep","8:30 PM"]]]
+];
+const $=id=>document.getElementById(id);
+const dateKey=d=>d.toISOString().slice(0,10);
+const parseDate=s=>{const [y,m,day]=s.split("-").map(Number);return new Date(y,m-1,day,12)};
+let selected=new Date();selected.setHours(12,0,0,0);
+let state;
+function blank(){return {checks:Array(18).fill(false),water:0,workout:false,journal:""}}
+function storageKey(){return "ffs-dashboard-v1-"+dateKey(selected)}
+function load(){try{state={...blank(),...JSON.parse(localStorage.getItem(storageKey())||"{}")};if(!Array.isArray(state.checks)||state.checks.length!==18)state.checks=Array(18).fill(false)}catch(e){state=blank()}}
+function save(){localStorage.setItem(storageKey(),JSON.stringify(state));$("status").textContent="Saved automatically on this device.";renderHistory()}
+function shift(n){selected.setDate(selected.getDate()+n);selected.setHours(12,0,0,0);load();render()}
+function renderDaybar(){const wrap=$("daybar");wrap.innerHTML="";const start=new Date(selected);start.setDate(start.getDate()-((start.getDay()+6)%7));for(let i=0;i<7;i++){const d=new Date(start);d.setDate(start.getDate()+i);const b=document.createElement("button");b.className="daybtn"+(dateKey(d)===dateKey(selected)?" active":"");b.textContent=dayNames[d.getDay()].slice(0,3);b.onclick=()=>{selected=d;load();render()};wrap.appendChild(b)}}
+function renderChecklist(){const el=$("checklist");el.innerHTML="";let idx=0;routine.forEach(([heading,items])=>{const h=document.createElement("div");h.className="kicker";h.textContent=heading;el.appendChild(h);items.forEach(([name,time])=>{const i=idx++,row=document.createElement("div");row.className="task"+(state.checks[i]?" done":"");const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!state.checks[i];cb.id="c"+i;cb.onchange=()=>{state.checks[i]=cb.checked;row.classList.toggle("done",cb.checked);save();renderProgress()};const label=document.createElement("label");label.htmlFor=cb.id;label.textContent=name;const sm=document.createElement("small");sm.textContent=time;label.appendChild(sm);row.append(cb,label);el.appendChild(row)})})}
+function renderProgress(){const n=state.checks.filter(Boolean).length,p=Math.round(n/18*100);$("progressCount").textContent=n+" of 18 activities completed";$("percent").textContent=p+"%";$("progressFill").style.width=p+"%"}
+function renderWater(){const el=$("waterGrid");el.innerHTML="";for(let i=0;i<8;i++){const b=document.createElement("button");b.className="glass"+(i<state.water?" on":"");b.textContent=i<state.water?"💧":"＋";b.setAttribute("aria-label","Log "+(i+1)+" glasses");b.onclick=()=>{state.water=i+1;save();renderWater()};el.appendChild(b)}$("waterCount").textContent=state.water+" / 8"}
+function renderPlan(){const el=$("weeklyPlan");el.innerHTML="";for(let i=1;i<=7;i++){const row=document.createElement("div");row.className="planrow";const a=document.createElement("span");a.textContent=dayNames[i%7];const b=document.createElement("strong");b.textContent=workouts[i%7];row.append(a,b);el.appendChild(row)}}
+function renderHistory(){const el=$("history");if(!el)return;const items=[];for(let i=0;i<14;i++){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);const k="ffs-dashboard-v1-"+dateKey(d);let v;try{v=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}if(v)items.push({d,k,v})}el.innerHTML="";if(!items.length){el.textContent="Your saved days will appear here as you use the planner.";return}items.forEach(({d,k,v})=>{const n=(v.checks||[]).filter(Boolean).length,row=document.createElement("div");row.className="history-item";const left=document.createElement("span");left.textContent=d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});const right=document.createElement("strong");right.textContent=n+"/18 · "+Math.round(n/18*100)+"%";const btn=document.createElement("button");btn.textContent="Open";btn.onclick=()=>{selected=d;load();render();window.scrollTo({top:0,behavior:"smooth"})};row.append(left,right,btn);el.appendChild(row)})}
+function render(){const label=selected.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});$("dateLabel").textContent=label;$("datePicker").value=dateKey(selected);renderDaybar();renderChecklist();renderProgress();renderWater();const wd=workouts[selected.getDay()];$("workoutName").textContent=wd;$("workoutType").textContent=selected.getDay()===0?"Recovery day":"Planned workout";$("workoutDone").checked=!!state.workout;$("journal").value=state.journal||"";renderHistory()}
+$("prev").onclick=()=>shift(-1);$("next").onclick=()=>shift(1);$("datePicker").onchange=e=>{if(e.target.value){selected=parseDate(e.target.value);load();render()}};
+$("workoutDone").onchange=e=>{state.workout=e.target.checked;save()};
+$("journal").oninput=e=>{state.journal=e.target.value;save()};
+$("resetDay").onclick=()=>{if(confirm("Reset all progress and journal entries for this date?")){state=blank();save();render()}};
+$("copyReport").onclick=async()=>{const n=state.checks.filter(Boolean).length;const report=["Faith, Fitness & Success — "+$("dateLabel").textContent,"Daily checklist: "+n+"/18 ("+Math.round(n/18*100)+"%)","Workout: "+(state.workout?"Completed":"Not completed")+" — "+workouts[selected.getDay()],"Water: "+state.water+"/8 glasses","","Journal:",state.journal||"(No entry)"].join("\n");try{await navigator.clipboard.writeText(report);$("status").textContent="Report copied. Paste it into Notes to keep a separate record."}catch(e){const t=document.createElement("textarea");t.value=report;document.body.append(t);t.select();document.execCommand("copy");t.remove();$("status").textContent="Report copied. Paste it into Notes to keep a separate record."}};
+$("exportData").onclick=()=>{const data={app:"Faith, Fitness & Success",exportedAt:new Date().toISOString(),records:{}};for(let i=0;i<365;i++){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);const k="ffs-dashboard-v1-"+dateKey(d),v=localStorage.getItem(k);if(v)data.records[dateKey(d)]=JSON.parse(v)}const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="faith-fitness-success-backup.json";a.click();URL.revokeObjectURL(url);$("status").textContent="Backup exported."};
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
+renderPlan();load();render();
+</script>
+</body>
+</html>

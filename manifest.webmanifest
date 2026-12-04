@@ -1,0 +1,17 @@
+{
+  "name": "Faith, Fitness & Success",
+  "short_name": "Faith & Fitness",
+  "description": "Your personal daily discipline dashboard.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f1",
+  "theme_color": "#193d35",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
